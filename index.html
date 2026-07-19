@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>AP-X: One Room, 60 Seconds</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- SCREEN EFFECTS -->
+
+  <div class="screen-noise"></div>
+  <div class="scan-lines"></div>
+  <div class="dark-overlay" id="darkOverlay"></div>
+  <div class="red-flash" id="redFlash"></div>
+
+
+  <!-- START SCREEN -->
+
+  <section class="start-screen" id="startScreen">
+
+    <div class="start-card">
+
+      <p class="system-label">
+        AP-X EXPERIMENT 01
+      </p>
+
+      <h1>
+        ONE ROOM
+        <span>60 SECONDS</span>
+      </h1>
+
+      <p class="start-description">
+        Find the hidden code.
+        Unlock the door.
+        Do not trust everything inside the room.
+      </p>
+
+      <div class="warning-box">
+        <span>⚠</span>
+
+        <p>
+          Every wrong action removes time.
+          The room remembers your choices.
+        </p>
+      </div>
+
+      <div class="name-field">
+
+        <label for="playerName">
+          SUBJECT NAME
+        </label>
+
+        <input
+          type="text"
+          id="playerName"
+          placeholder="Enter your name"
+          maxlength="15"
+        >
+
+      </div>
+
+      <button class="main-button" id="startButton">
+        ENTER THE ROOM
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <!-- GAME SCREEN -->
+
+  <main class="game-screen hidden" id="gameScreen">
+
+    <!-- TOP HUD -->
+
+    <header class="game-header">
+
+      <div class="subject-info">
+
+        <span class="subject-dot"></span>
+
+        <div>
+          <small>SUBJECT</small>
+          <strong id="subjectName">APARNA</strong>
+        </div>
+
+      </div>
+
+
+      <div class="room-info">
+
+        <small>ROOM</small>
+
+        <strong id="roomNumber">
+          01
+        </strong>
+
+      </div>
+
+
+      <div class="timer-container">
+
+        <small>TIME REMAINING</small>
+
+        <strong id="timer">
+          60
+        </strong>
+
+        <div class="timer-bar">
+
+          <div
+            class="timer-fill"
+            id="timerFill"
+          ></div>
+
+        </div>
+
+      </div>
+
+
+      <div class="lives-container">
+
+        <small>MISTAKES</small>
+
+        <div class="mistake-icons" id="mistakeIcons">
+
+          <span>●</span>
+          <span>●</span>
+          <span>●</span>
+
+        </div>
+
+      </div>
+
+    </header>
+
+
+    <!-- MAIN ROOM -->
+
+    <section class="room-wrapper">
+
+      <div class="room" id="room">
+
+        <!-- CEILING -->
+
+        <div class="ceiling">
+
+          <div class="ceiling-light" id="ceilingLight"></div>
+
+          <div class="hanging-wire"></div>
+
+        </div>
+
+
+        <!-- BACK WALL -->
+
+        <div class="back-wall">
+
+          <!-- WARNING TEXT -->
+
+          <div class="wall-message" id="wallMessage">
+            DO NOT OPEN THE DOOR
+          </div>
+
+
+          <!-- CLOCK -->
+
+          <button
+            class="room-object wall-clock"
+            id="wallClock"
+            data-object="clock"
+            aria-label="Wall clock"
+          >
+
+            <span class="clock-number number-12">12</span>
+            <span class="clock-number number-3">3</span>
+            <span class="clock-number number-6">6</span>
+            <span class="clock-number number-9">9</span>
+
+            <span class="clock-hand hour-hand"></span>
+            <span class="clock-hand minute-hand"></span>
+
+            <span class="clock-center"></span>
+
+          </button>
+
+
+          <!-- MIRROR -->
+
+          <button
+            class="room-object mirror"
+            id="mirror"
+            data-object="mirror"
+            aria-label="Mirror"
+          >
+
+            <span class="mirror-reflection"></span>
+
+            <span
+              class="mirror-message hidden"
+              id="mirrorMessage"
+            >
+              7
+            </span>
+
+            <span
+              class="mirror-shadow hidden"
+              id="mirrorShadow"
+            ></span>
+
+          </button>
+
+
+          <!-- DOOR -->
+
+          <div class="door-area">
+
+            <div class="door-frame">
+
+              <button
+                class="room-object door"
+                id="door"
+                data-object="door"
+                aria-label="Exit door"
+              >
+
+                <span class="door-label">
+                  EXIT
+                </span>
+
+                <span class="door-window">
+
+                  <span
+                    class="door-eye hidden"
+                    id="doorEye"
+                  ></span>
+
+                </span>
+
+                <span class="door-handle"></span>
+
+              </button>
+
+            </div>
+
+
+            <!-- KEYPAD -->
+
+            <div class="keypad" id="keypad">
+
+              <div class="keypad-screen">
+
+                <span id="keypadDisplay">
+                  _ _ _
+                </span>
+
+              </div>
+
+
+              <div class="keypad-buttons">
+
+                <button data-key="1">1</button>
+                <button data-key="2">2</button>
+                <button data-key="3">3</button>
+
+                <button data-key="4">4</button>
+                <button data-key="5">5</button>
+                <button data-key="6">6</button>
+
+                <button data-key="7">7</button>
+                <button data-key="8">8</button>
+                <button data-key="9">9</button>
+
+                <button data-key="clear">C</button>
+                <button data-key="0">0</button>
+                <button data-key="enter">E</button>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- VENT -->
+
+          <button
+            class="room-object air-vent"
+            id="airVent"
+            data-object="vent"
+            aria-label="Air vent"
+          >
+
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+
+            <div
+              class="vent-note hidden"
+              id="ventNote"
+            >
+              4
+            </div>
+
+          </button>
+
+
+          <!-- CAMERA -->
+
+          <button
+            class="room-object security-camera"
+            id="securityCamera"
+            data-object="camera"
+            aria-label="Security camera"
+          >
+
+            <span class="camera-body">
+
+              <span class="camera-lens"></span>
+
+            </span>
+
+            <span class="camera-arm"></span>
+
+          </button>
+
+        </div>
+
+
+        <!-- LEFT WALL -->
+
+        <div class="left-wall">
+
+          <button
+            class="room-object switch-box"
+            id="switchBox"
+            data-object="switch"
+            aria-label="Light switch"
+          >
+
+            <span class="switch-label">
+              LIGHT
+            </span>
+
+            <span class="switch-toggle" id="switchToggle"></span>
+
+          </button>
+
+
+          <div class="scratches">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+          </div>
+
+        </div>
+
+
+        <!-- RIGHT WALL -->
+
+        <div class="right-wall">
+
+          <div class="poster">
+
+            <strong>
+              AP-X
+            </strong>
+
+            <span>
+              TRUST THE SYSTEM
+            </span>
+
+          </div>
+
+
+          <button
+            class="room-object red-button"
+            id="redButton"
+            data-object="red-button"
+            aria-label="Red button"
+          >
+
+            <span>
+              DO NOT PRESS
+            </span>
+
+          </button>
+
+        </div>
+
+
+        <!-- FLOOR -->
+
+        <div class="floor">
+
+          <div class="floor-grid"></div>
+
+
+          <!-- TABLE -->
+
+          <div class="table">
+
+            <div class="table-top">
+
+              <!-- NOTE -->
+
+              <button
+                class="room-object paper-note"
+                id="paperNote"
+                data-object="note"
+                aria-label="Paper note"
+              >
+
+                <span>
+                  THE MIRROR<br>
+                  SHOWS THE TRUTH
+                </span>
+
+              </button>
+
+
+              <!-- RADIO -->
+
+              <button
+                class="room-object radio"
+                id="radio"
+                data-object="radio"
+                aria-label="Radio"
+              >
+
+                <span class="radio-speaker"></span>
+
+                <span class="radio-screen">
+                  87.4
+                </span>
+
+                <span class="radio-knob"></span>
+
+              </button>
+
+
+              <!-- FLASHLIGHT -->
+
+              <button
+                class="room-object flashlight"
+                id="flashlight"
+                data-object="flashlight"
+                aria-label="Flashlight"
+              >
+
+                <span class="flashlight-head"></span>
+                <span class="flashlight-body"></span>
+
+              </button>
+
+            </div>
+
+            <div class="table-leg left-leg"></div>
+            <div class="table-leg right-leg"></div>
+
+          </div>
+
+
+          <!-- BOX -->
+
+          <button
+            class="room-object mystery-box"
+            id="mysteryBox"
+            data-object="box"
+            aria-label="Mystery box"
+          >
+
+            <span class="box-lid"></span>
+
+            <span class="box-symbol">
+              ?
+            </span>
+
+            <span
+              class="box-code hidden"
+              id="boxCode"
+            >
+              2
+            </span>
+
+          </button>
+
+
+          <!-- FLOOR TILE -->
+
+          <button
+            class="room-object loose-tile"
+            id="looseTile"
+            data-object="tile"
+            aria-label="Loose floor tile"
+          >
+
+            <span
+              class="tile-key hidden"
+              id="tileKey"
+            >
+              🗝
+            </span>
+
+          </button>
+
+        </div>
+
+
+        <!-- SHADOW ENTITY -->
+
+        <div
+          class="shadow-entity hidden"
+          id="shadowEntity"
+        >
+
+          <span class="shadow-head"></span>
+
+          <span class="shadow-body"></span>
+
+          <span class="shadow-arm left-arm"></span>
+
+          <span class="shadow-arm right-arm"></span>
+
+        </div>
+
+
+        <!-- FLASHLIGHT BEAM -->
+
+        <div
+          class="flashlight-beam hidden"
+          id="flashlightBeam"
+        ></div>
+
+
+        <!-- ROOM GLITCH -->
+
+        <div
+          class="room-glitch hidden"
+          id="roomGlitch"
+        ></div>
+
+      </div>
+
+
+      <!-- AP-X MESSAGE PANEL -->
+
+      <aside class="apx-panel">
+
+        <div class="apx-header">
+
+          <div class="apx-avatar">
+            X
+          </div>
+
+          <div>
+
+            <strong>
+              AP-X
+            </strong>
+
+            <span id="apxStatus">
+              SYSTEM ONLINE
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <div class="apx-message" id="apxMessage">
+
+          <p>
+            You have 60 seconds.
+          </p>
+
+          <p class="danger-text">
+            Do not open the door.
+          </p>
+
+        </div>
+
+
+        <div class="clue-tracker">
+
+          <p class="panel-label">
+            DISCOVERED CLUES
+          </p>
+
+          <div class="clue-slots">
+
+            <span id="clueOne">?</span>
+            <span id="clueTwo">?</span>
+            <span id="clueThree">?</span>
+
+          </div>
+
+        </div>
+
+
+        <div class="inventory">
+
+          <p class="panel-label">
+            INVENTORY
+          </p>
+
+          <div class="inventory-slots">
+
+            <div
+              class="inventory-slot"
+              id="keyInventory"
+            >
+              <span>EMPTY</span>
+            </div>
+
+            <div
+              class="inventory-slot"
+              id="flashlightInventory"
+            >
+              <span>EMPTY</span>
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="action-log">
+
+          <p class="panel-label">
+            ROOM LOG
+          </p>
+
+          <div class="log-messages" id="logMessages">
+
+            <p>
+              &gt; Subject entered Room 01.
+            </p>
+
+            <p>
+              &gt; Exit protocol activated.
+            </p>
+
+          </div>
+
+        </div>
+
+      </aside>
+
+    </section>
+
+
+    <!-- BOTTOM MESSAGE -->
+
+    <div class="interaction-message hidden" id="interactionMessage">
+
+      <span id="interactionIcon">
+        !
+      </span>
+
+      <p id="interactionText">
+        Something moved behind you.
+      </p>
+
+    </div>
+
+  </main>
+
+
+  <!-- OBJECT INSPECTION POPUP -->
+
+  <section
+    class="popup-overlay hidden"
+    id="inspectionPopup"
+  >
+
+    <div class="inspection-card">
+
+      <button
+        class="close-popup"
+        id="closeInspection"
+      >
+        ×
+      </button>
+
+      <p class="popup-label" id="inspectionLabel">
+        OBJECT FOUND
+      </p>
+
+      <h2 id="inspectionTitle">
+        Strange Note
+      </h2>
+
+      <div
+        class="inspection-visual"
+        id="inspectionVisual"
+      >
+        ?
+      </div>
+
+      <p id="inspectionDescription">
+        The writing looks recent.
+      </p>
+
+      <button
+        class="main-button"
+        id="inspectionAction"
+      >
+        TAKE ITEM
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <!-- CODE SUCCESS POPUP -->
+
+  <section
+    class="popup-overlay hidden"
+    id="successPopup"
+  >
+
+    <div class="ending-card success-card">
+
+      <p class="popup-label">
+        EXIT UNLOCKED
+      </p>
+
+      <h2>
+        ROOM 01 COMPLETE
+      </h2>
+
+      <p id="successMessage">
+        You escaped before the room could change.
+      </p>
+
+      <div class="ending-result">
+
+        <div>
+          <small>TIME LEFT</small>
+          <strong id="finalTime">00</strong>
+        </div>
+
+        <div>
+          <small>MISTAKES</small>
+          <strong id="finalMistakes">0</strong>
+        </div>
+
+        <div>
+          <small>CLUES</small>
+          <strong id="finalClues">3/3</strong>
+        </div>
+
+      </div>
+
+      <button
+        class="main-button"
+        id="nextRoomButton"
+      >
+        ENTER ROOM 02
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <!-- GAME OVER -->
+
+  <section
+    class="popup-overlay hidden"
+    id="gameOverPopup"
+  >
+
+    <div class="ending-card danger-card">
+
+      <p class="popup-label">
+        EXPERIMENT FAILED
+      </p>
+
+      <h2 id="gameOverTitle">
+        TIME EXPIRED
+      </h2>
+
+      <p id="gameOverMessage">
+        The door disappeared before you could escape.
+      </p>
+
+      <div class="glitch-name" id="failedSubjectName">
+        SUBJECT: APARNA
+      </div>
+
+      <button
+        class="main-button"
+        id="restartButton"
+      >
+        TRY AGAIN
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <!-- JUMPSCARE -->
+
+  <div class="jumpscare hidden" id="jumpscare">
+
+    <div class="jumpscare-face">
+
+      <span class="scare-eye left-eye"></span>
+      <span class="scare-eye right-eye"></span>
+
+      <span class="scare-mouth"></span>
+
+    </div>
+
+    <p>
+      YOU SHOULD NOT HAVE DONE THAT
+    </p>
+
+  </div>
+<!-- ============================= -->
+<!-- ROOM 02 : THE MIRROR ROOM -->
+<!-- ============================= -->
+
+<section class="mirror-room hidden" id="mirrorRoom">
+
+    <!-- Room 02 HUD -->
+    <div class="room-two-hud">
+
+        <div class="room-two-title">
+            ROOM 02 — MIRROR CHAMBER
+        </div>
+
+        <div class="mirror-timer">
+            TIME:
+            <span id="mirrorTimer">60</span>
+        </div>
+
+        <div class="mirror-errors">
+            ERRORS:
+            <span id="mirrorErrors">0</span>/3
+        </div>
+
+    </div>
+
+
+    <!-- Warning Message -->
+    <div class="mirror-warning" id="mirrorWarning">
+        One reflection is real.<br>
+        The others are watching you.
+    </div>
+
+
+    <!-- Main Mirror Room -->
+    <div class="mirror-room-world">
+
+        <!-- Ceiling Light -->
+        <div class="mirror-ceiling-light"></div>
+
+        <!-- Left Wall -->
+        <div class="mirror-left-wall"></div>
+
+        <!-- Right Wall -->
+        <div class="mirror-right-wall"></div>
+
+        <!-- Back Wall -->
+        <div class="mirror-back-wall">
+
+            <!-- Mirror 1 -->
+            <button
+                class="mirror-object mirror-one"
+                data-mirror="1"
+                aria-label="Mirror one"
+            >
+                <span class="mirror-frame"></span>
+
+                <span class="mirror-glass">
+
+                    <span class="reflection reflection-one">
+                        AP-X
+                    </span>
+
+                    <span class="mirror-symbol">
+                        ϟ
+                    </span>
+
+                </span>
+
+                <span class="mirror-number">
+                    01
+                </span>
+            </button>
+
+
+            <!-- Mirror 2 -->
+            <button
+                class="mirror-object mirror-two"
+                data-mirror="2"
+                aria-label="Mirror two"
+            >
+                <span class="mirror-frame"></span>
+
+                <span class="mirror-glass">
+
+                    <span class="reflection reflection-two">
+                        AP-X
+                    </span>
+
+                    <span class="reversed-code">
+                        318
+                    </span>
+
+                </span>
+
+                <span class="mirror-number">
+                    02
+                </span>
+            </button>
+
+
+            <!-- Mirror 3 -->
+            <button
+                class="mirror-object mirror-three"
+                data-mirror="3"
+                aria-label="Mirror three"
+            >
+                <span class="mirror-frame"></span>
+
+                <span class="mirror-glass">
+
+                    <span class="reflection reflection-three">
+                        AP-X
+                    </span>
+
+                    <span class="mirror-eye">
+                        ◉
+                    </span>
+
+                </span>
+
+                <span class="mirror-number">
+                    03
+                </span>
+            </button>
+
+
+            <!-- Mirror 4 -->
+            <button
+                class="mirror-object mirror-four"
+                data-mirror="4"
+                aria-label="Mirror four"
+            >
+                <span class="mirror-frame"></span>
+
+                <span class="mirror-glass">
+
+                    <span class="reflection reflection-four">
+                        AP-X
+                    </span>
+
+                    <span class="mirror-crack"></span>
+
+                </span>
+
+                <span class="mirror-number">
+                    04
+                </span>
+            </button>
+
+
+            <!-- Exit Door -->
+            <div class="mirror-exit-door" id="mirrorExitDoor">
+
+                <div class="mirror-door-light"></div>
+
+                <div class="mirror-door-label">
+                    EXIT LOCKED
+                </div>
+
+                <div class="mirror-door-handle"></div>
+
+            </div>
+
+
+            <!-- Keypad -->
+            <div class="mirror-keypad">
+
+                <div class="mirror-keypad-screen" id="mirrorKeypadScreen">
+                    _ _ _
+                </div>
+
+                <div class="mirror-keypad-buttons">
+
+                    <button class="mirror-key" data-key="1">1</button>
+                    <button class="mirror-key" data-key="2">2</button>
+                    <button class="mirror-key" data-key="3">3</button>
+
+                    <button class="mirror-key" data-key="4">4</button>
+                    <button class="mirror-key" data-key="5">5</button>
+                    <button class="mirror-key" data-key="6">6</button>
+
+                    <button class="mirror-key" data-key="7">7</button>
+                    <button class="mirror-key" data-key="8">8</button>
+                    <button class="mirror-key" data-key="9">9</button>
+
+                    <button class="mirror-key clear-key" data-key="clear">
+                        C
+                    </button>
+
+                    <button class="mirror-key" data-key="0">0</button>
+
+                    <button class="mirror-key enter-key" data-key="enter">
+                        E
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Floor -->
+        <div class="mirror-floor">
+
+            <div class="floor-symbol symbol-one">
+                7
+            </div>
+
+            <div class="floor-symbol symbol-two">
+                2
+            </div>
+
+            <div class="floor-symbol symbol-three">
+                9
+            </div>
+
+        </div>
+
+
+        <!-- Player Shadow -->
+        <div class="player-shadow" id="playerShadow"></div>
+
+
+        <!-- Fake Clone -->
+        <div class="fake-clone hidden" id="fakeClone">
+
+            <div class="clone-head"></div>
+
+            <div class="clone-body"></div>
+
+            <div class="clone-arm clone-left-arm"></div>
+
+            <div class="clone-arm clone-right-arm"></div>
+
+            <div class="clone-eyes">
+                <span></span>
+                <span></span>
+            </div>
+
+        </div>
+
+
+        <!-- Moving Eye -->
+        <div class="watching-eye hidden" id="watchingEye">
+            ◉
+        </div>
+
+    </div>
+
+
+    <!-- AP-X Dialogue Panel -->
+    <aside class="mirror-apx-panel">
+
+        <div class="mirror-apx-header">
+
+            <div class="mirror-apx-avatar">
+                X
+            </div>
+
+            <div>
+                <h3>AP-X SYSTEM</h3>
+                <p id="mirrorSystemStatus">
+                    Reflection scan active
+                </p>
+            </div>
+
+        </div>
+
+        <div class="mirror-apx-message" id="mirrorApxMessage">
+            Do not trust every reflection.
+        </div>
+
+        <div class="mirror-clue-box">
+
+            <h4>COLLECTED CLUES</h4>
+
+            <div id="mirrorClueList">
+                <p>No mirror clues found.</p>
+            </div>
+
+        </div>
+
+        <div class="mirror-objective">
+
+            <h4>OBJECTIVE</h4>
+
+            <p>
+                Find the real mirror and decode the reversed number.
+            </p>
+
+        </div>
+
+    </aside>
+
+
+    <!-- Mirror Interaction Popup -->
+    <div class="mirror-popup hidden" id="mirrorPopup">
+
+        <div class="mirror-popup-card">
+
+            <button
+                class="mirror-popup-close"
+                id="closeMirrorPopup"
+                aria-label="Close popup"
+            >
+                ×
+            </button>
+
+            <h2 id="mirrorPopupTitle">
+                MIRROR SCAN
+            </h2>
+
+            <p id="mirrorPopupText">
+                Something is moving inside the reflection.
+            </p>
+
+            <button class="scan-mirror-btn" id="scanMirrorBtn">
+                SCAN REFLECTION
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- Choose Real Person Popup -->
+    <div class="identity-popup hidden" id="identityPopup">
+
+        <div class="identity-card">
+
+            <p class="identity-small-text">
+                FINAL TEST
+            </p>
+
+            <h2>
+                WHICH ONE IS REAL?
+            </h2>
+
+            <p>
+                One is AP-X.<br>
+                One is the mirror clone.
+            </p>
+
+            <div class="identity-options">
+
+                <button id="choosePlayerBtn">
+                    CHOOSE PLAYER
+                </button>
+
+                <button id="chooseCloneBtn">
+                    CHOOSE CLONE
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Wrong Mirror Jumpscare -->
+    <div class="mirror-jumpscare hidden" id="mirrorJumpscare">
+
+        <div class="mirror-jumpscare-face">
+
+            <div class="jump-eye jump-eye-left"></div>
+
+            <div class="jump-eye jump-eye-right"></div>
+
+            <div class="jump-mouth"></div>
+
+        </div>
+
+        <p>
+            WRONG REFLECTION
+        </p>
+
+    </div>
+
+
+    <!-- Room Completed Popup -->
+    <div class="mirror-success hidden" id="mirrorSuccess">
+
+        <div class="mirror-success-card">
+
+            <p class="success-code">
+                IDENTITY VERIFIED
+            </p>
+
+            <h2>
+                ROOM 02 ESCAPED
+            </h2>
+
+            <p>
+                The reflection was never copying you.
+            </p>
+
+            <button id="startRoomThreeBtn">
+                ENTER ROOM 03
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- Room Failed Popup -->
+    <div class="mirror-failed hidden" id="mirrorFailed">
+
+        <div class="mirror-failed-card">
+
+            <p>
+                REFLECTION CONTROL LOST
+            </p>
+
+            <h2>
+                YOU BECAME THE CLONE
+            </h2>
+
+            <button id="restartMirrorRoomBtn">
+                RETRY ROOM 02
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
